@@ -33,13 +33,18 @@ pub fn write_json(f: &Path, v: &Value) -> std::io::Result<()> {
     std::fs::rename(&tmp, f)
 }
 
-/// Ouvre un fichier ou un dossier dans l'Explorateur.
+/// Chemin Windows avec des `\` uniquement (l'Explorateur refuse les `/` et ouvre alors un dossier par défaut).
+fn win_path(p: &Path) -> String {
+    p.to_string_lossy().replace('/', "\\")
+}
+
+/// Ouvre un fichier (raccourci .lnk compris) ou un dossier avec l'Explorateur.
 pub fn open_path(p: &Path) {
-    let _ = std::process::Command::new("explorer").arg(p).spawn();
+    let _ = std::process::Command::new("explorer").arg(win_path(p)).spawn();
 }
 /// Ouvre l'Explorateur avec le fichier sélectionné.
 pub fn show_in_folder(p: &Path) {
-    let _ = std::process::Command::new("explorer").arg(format!("/select,{}", p.display())).spawn();
+    let _ = std::process::Command::new("explorer").arg(format!("/select,{}", win_path(p))).spawn();
 }
 /// Ouvre une URL http(s) dans le navigateur par défaut.
 pub fn open_url(url: &str) {
