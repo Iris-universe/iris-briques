@@ -1,0 +1,15 @@
+[package]
+name = "iris-mcrender"
+version = "0.1.0"
+description = "Le vrai rendu de Minecraft Java, sans fenêtre : un tournage (monde ou serveur, caméra, commandes) devient un MP4 ou un PNG"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+serde_json = "1"
+dirs = "5"
+
+[[bin]]
+name = "mcrender"
+path = "src/main.rs"

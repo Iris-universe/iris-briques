@@ -8,6 +8,8 @@ Briques Rust réutilisables pour les apps desktop Iris (Rust + Tauri 2, Windows)
 | [`iris-store`](crates/iris-store) | JSON lu et écrit de façon atomique, dossiers de données (`%APPDATA%`, Documents, Musique), ouverture d'un dossier ou d'une URL |
 | [`iris-link`](crates/iris-link) | Rend une app Tauri pilotable par un assistant IA via un named pipe (`\\.\pipe\iris-link-<id>`), avec un manifeste d'outils, l'exécution des outils dans la page (`window.irisAgent`) et une capture de la fenêtre en PNG. Module `host` : côté assistant (découverte des apps, outils au format OpenAI Responses, appels avec lancement automatique, questions envoyées par les apps). Profil local facultatif `%APPDATA%\IrisLink\profils\<id>.md`, ajouté aux consignes |
 | [`iris-secrets`](crates/iris-secrets) | Secrets chiffrés pour l'utilisateur Windows courant (DPAPI), et lecture des secrets `safeStorage` d'une ancienne app Electron |
+| [`iris-ble`](crates/iris-ble) | Périphérique Bluetooth LE Windows (serveur GATT WinRT) : un service = tuyau d'octets avec un téléphone (écriture → PC, notification → téléphone). Exe `iris-ble` piloté en JSON par stdin/stdout depuis une autre app (Electron…), `--check` = rôle périphérique supporté ? |
+| [`iris-mcrender`](crates/iris-mcrender) | Le vrai rendu de Minecraft Java 26.1.2 sans fenêtre : un tournage JSON (monde ou serveur, caméra scriptée, commandes) devient un MP4 ou un PNG. Client Fabric caché + CLI `mcrender` |
 
 ## Utilisation
 

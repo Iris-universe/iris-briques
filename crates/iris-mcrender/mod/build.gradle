@@ -1,0 +1,49 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+base {
+	archivesName = 'mcrender-mod'
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+	filesMatching("fabric.mod.json") { expand "version": version }
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+	it.options.encoding = 'UTF-8'
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+// Ligne de lancement du client (celle de runClient) exportée pour la CLI mcrender,
+// qui lance Java directement : pas de Gradle à chaque démarrage de la caméra.
+tasks.register('mcrenderLaunch') {
+	dependsOn 'classes', 'configureClientLaunch'
+	def out = layout.buildDirectory.file('mcrender-launch.json')
+	outputs.file(out)
+	outputs.upToDateWhen { false }
+	doLast {
+		def run = tasks.named('runClient').get()
+		def data = [
+			java      : run.javaLauncher.get().executablePath.asFile.absolutePath,
+			jvmArgs   : run.allJvmArgs.findAll { !it.startsWith('-Xmx') && !it.startsWith('-Xms') },
+			classpath : run.classpath.files.collect { it.absolutePath },
+			mainClass : run.mainClass.get(),
+			args      : run.args,
+		]
+		out.get().asFile.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data))
+	}
+}

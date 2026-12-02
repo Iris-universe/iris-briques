@@ -1,0 +1,23 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "fr.iris.mcrender.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"BackupConfirmScreenAccessor",
+		"CameraMixin",
+		"ConfirmScreenAccessor",
+		"DeltaTrackerTimerAccessor",
+		"DeltaTrackerTimerMixin",
+		"EntityRenderDispatcherMixin",
+		"LightmapNightVisionMixin",
+		"MinecraftMixin",
+		"MinecraftServerMixin",
+		"ScreenEffectRendererMixin",
+		"ToastManagerMixin",
+		"WindowMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

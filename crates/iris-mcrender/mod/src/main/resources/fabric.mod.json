@@ -1,0 +1,20 @@
+{
+	"schemaVersion": 1,
+	"id": "mcrender",
+	"version": "${version}",
+	"name": "McRender",
+	"description": "Le vrai rendu de Minecraft Java, sans fenêtre : un tournage (monde ou serveur, caméra, commandes) devient une vidéo MP4 ou une image PNG. Piloté par la CLI mcrender (iris-briques).",
+	"authors": ["Iris-universe"],
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["fr.iris.mcrender.McRender"]
+	},
+	"mixins": ["mcrender.mixins.json"],
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.1.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
