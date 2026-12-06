@@ -1,0 +1,16 @@
+[package]
+name = "iris-maille"
+version = "0.1.0"
+description = "Le protocole Maille v1 (maillage Bluetooth du xerboxion) et ses genres signés : morceaux, paquets, relais, commandes HMAC, provisionnement NVS d'un ESP32 et vérification « qui ? » d'une carte après flash. Sans dépendance, no_std + alloc, compile en WASM"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[features]
+default = ["std"]
+std = []
+
+[dependencies]
