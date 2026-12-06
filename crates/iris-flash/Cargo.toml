@@ -1,0 +1,17 @@
+[package]
+name = "iris-flash"
+version = "0.1.0"
+description = "Flasher des cartes depuis un navigateur ou un programme : ESP32 (chargeur ROM, SLIP), Raspberry Pi Pico (UF2, PICOBOOT), AVR (STK500 d'Arduino, USBasp, micronucleus du Digispark), en « sans entrée-sortie » (le transport est fourni par l'appelant : Web Serial, WebUSB…). Sans dépendance, compile en WASM"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[features]
+default = ["std"]
+std = ["iris-maille/std"]
+
+[dependencies]
+iris-maille = { path = "../iris-maille", default-features = false }

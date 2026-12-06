@@ -1,6 +1,6 @@
 # iris-briques
 
-Briques Rust réutilisables pour les apps desktop Iris (Rust + Tauri 2, Windows).
+Briques Rust réutilisables pour les apps Iris (Rust + Tauri 2 sur Windows, et des briques sans dépendance qui compilent aussi en WASM pour les pages du xerboxion).
 
 | Crate | Rôle |
 |---|---|
@@ -9,6 +9,8 @@ Briques Rust réutilisables pour les apps desktop Iris (Rust + Tauri 2, Windows)
 | [`iris-link`](crates/iris-link) | Rend une app Tauri pilotable par un assistant IA via un named pipe (`\\.\pipe\iris-link-<id>`), avec un manifeste d'outils, l'exécution des outils dans la page (`window.irisAgent`) et une capture de la fenêtre en PNG. Module `host` : côté assistant (découverte des apps, outils au format OpenAI Responses, appels avec lancement automatique, questions envoyées par les apps). Profil local facultatif `%APPDATA%\IrisLink\profils\<id>.md`, ajouté aux consignes |
 | [`iris-secrets`](crates/iris-secrets) | Secrets chiffrés pour l'utilisateur Windows courant (DPAPI), et lecture des secrets `safeStorage` d'une ancienne app Electron |
 | [`iris-ble`](crates/iris-ble) | Périphérique Bluetooth LE Windows (serveur GATT WinRT) : un service = tuyau d'octets avec un téléphone (écriture → PC, notification → téléphone). Exe `iris-ble` piloté en JSON par stdin/stdout depuis une autre app (Electron…), `--check` = rôle périphérique supporté ? |
+| [`iris-maille`](crates/iris-maille) | Le protocole **Maille v1** (maillage Bluetooth du xerboxion) : morceaux BLE, paquets, décision de relais ; les genres **signés HMAC** (comme « clavier ») ; la **provision** d'un nœud ESP32 (partition NVS écrite octet pour octet comme `esp_idf_nvs_partition_gen`) ; la vérification **« qui ? »** d'une carte (preuve qu'elle a la clé). Sans dépendance, `no_std` + `alloc`, WASM (`mx_appel`) |
+| [`iris-flash`](crates/iris-flash) | Flasher des cartes **sans entrée-sortie** (le transport est fourni : Web Serial, WebUSB, port natif, banc) : ESP32/S2/S3/C3 par la ROM (comme esptool sans stub, MD5), Pico RP2040/RP2350 par PICOBOOT (comme picotool), Arduino STK500, USBasp, Digispark micronucleus ; Intel HEX, UF2, partitions ESP. Sans dépendance, WASM (`fl_*`) |
 | [`iris-mcrender`](crates/iris-mcrender) | Le vrai rendu de Minecraft Java 26.1.2 sans fenêtre : un tournage JSON (monde ou serveur, caméra scriptée, commandes) devient un MP4 ou un PNG. Client Fabric caché + CLI `mcrender` |
 
 ## Utilisation
