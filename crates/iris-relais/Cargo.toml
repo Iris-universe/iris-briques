@@ -1,0 +1,22 @@
+[package]
+name = "iris-relais"
+version = "0.1.0"
+description = "Un seul relais pour les cartes Wi-Fi : une carte (ESP32, Pico W…) et ses pages se retrouvent par une clé, en WebSocket (genres « fil ») ou en HTTP (genres « boîte »). Rien sur disque, seule l'empreinte des clés est connue"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "iris-relais"
+path = "src/main.rs"
+
+[dependencies]
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio", "ws"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "sync", "time", "signal"] }
+sha2 = "0.10"
+serde_json = { version = "1", features = ["preserve_order"] }
+form_urlencoded = "1"
+
+[dev-dependencies]
+tokio-tungstenite = "0.29"
+futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }

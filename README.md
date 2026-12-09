@@ -10,6 +10,7 @@ Briques Rust réutilisables pour les apps desktop Iris (Rust + Tauri 2, Windows)
 | [`iris-secrets`](crates/iris-secrets) | Secrets chiffrés pour l'utilisateur Windows courant (DPAPI), et lecture des secrets `safeStorage` d'une ancienne app Electron |
 | [`iris-ble`](crates/iris-ble) | Périphérique Bluetooth LE Windows (serveur GATT WinRT) : un service = tuyau d'octets avec un téléphone (écriture → PC, notification → téléphone). Exe `iris-ble` piloté en JSON par stdin/stdout depuis une autre app (Electron…), `--check` = rôle périphérique supporté ? |
 | [`iris-mcrender`](crates/iris-mcrender) | Le vrai rendu de Minecraft Java 26.1.2 sans fenêtre : un tournage JSON (monde ou serveur, caméra scriptée, commandes) devient un MP4 ou un PNG. Client Fabric caché + CLI `mcrender` |
+| [`iris-relais`](crates/iris-relais) | **Un seul relais pour les cartes Wi-Fi** (exe `iris-relais`, axum/tokio) : une carte derrière une box (ESP32, Pico W…) et ses pages se retrouvent par une clé de 64 hex. Genres « fil » en WebSocket (`/relais/<genre>/carte`, `/client`, `/ping` ; premier message `CLE <64 hex>`, `<P> LIEN 1/0`) et genres « boîte » en HTTP (`POST /lecture`, `GET /lectures`). Rien sur disque, seule l'empreinte sha256 des clés est connue. Derrière un serveur HTTPS (Caddy) |
 
 ## Utilisation
 
