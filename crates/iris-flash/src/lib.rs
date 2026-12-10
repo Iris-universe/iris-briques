@@ -25,3 +25,13 @@ pub mod plan;
 pub mod verifier;
 #[cfg(all(target_arch = "wasm32", feature = "std"))]
 pub mod wasm;
+
+// ── le contrat PLC v1 du xerboxion (bus.rs, plc.rs) : seulement avec la feature `plc` → public/wasm/plc/ ; sans elle rien ne change
+#[cfg(feature = "plc")]
+mod bus;
+#[cfg(feature = "plc")]
+pub mod plc;
+#[cfg(feature = "plc")]
+pub use bus::MANIFESTE;
+#[cfg(feature = "plc")]
+pub(crate) use bus::{evenement, init};

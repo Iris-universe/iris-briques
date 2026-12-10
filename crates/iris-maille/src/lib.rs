@@ -32,3 +32,13 @@ pub mod signe;
 pub mod wasm;
 
 pub use signe::{Cle, Genre};
+
+// ── le contrat PLC v1 du xerboxion (bus.rs, plc.rs) : seulement avec la feature `plc` → public/wasm/plc/ ; sans elle rien ne change
+#[cfg(feature = "plc")]
+mod bus;
+#[cfg(feature = "plc")]
+pub mod plc;
+#[cfg(feature = "plc")]
+pub use bus::MANIFESTE;
+#[cfg(feature = "plc")]
+pub(crate) use bus::{evenement, init};
