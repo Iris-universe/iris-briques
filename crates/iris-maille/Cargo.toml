@@ -10,6 +10,9 @@ repository.workspace = true
 crate-type = ["rlib", "cdylib"]
 
 [features]
+# le contrat PLC v1 du xerboxion : le .wasm se charge alors dans l'hôte Rust xerboxion-rt (il importe xerboxion.plc_emit / plc_log).
+# Sans elle, le wasm des pages reste sans import. Une seule crate à la fois avec « plc » dans un même wasm.
+plc = ["std"]
 default = ["std"]
 std = []
 
