@@ -1,0 +1,9 @@
+{
+  "additionalFiles": "../..",
+  "compiler.optimization_flags": "-Os",
+  "customBuildProperties": "",
+  "fqbn": "esp32:esp32:XIAO_ESP32S3",
+  "hardwareFolders": "/home/claude/.arduino15/packages/esp32/hardware/esp32/4.0.0,/home/claude/.arduino15/packages/esp32/hardware/esp32/4.0.0",
+  "otherLibrariesFolders": "/home/claude/Arduino/libraries",
+  "sketchLocation": "/home/claude/projets/apps/iris-briques/arduino/ou-balise/examples/ou-balise"
+}
