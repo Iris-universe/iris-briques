@@ -7,5 +7,6 @@ license.workspace = true
 repository.workspace = true
 
 [dependencies]
-serde_json = "1"
+# float_roundtrip : sans lui, un f64 relu peut différer du dernier chiffre
+serde_json = { version = "1", features = ["float_roundtrip"] }
 dirs = "5"
